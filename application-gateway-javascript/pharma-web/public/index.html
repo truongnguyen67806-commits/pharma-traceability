@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>PharmaTrace | Quản lý dược phẩm</title>
+  <link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" data-view="dashboard" aria-label="PharmaTrace - Tổng quan">
+        <span class="brand-mark">P<span>+</span></span>
+        <span class="brand-copy"><strong>PharmaTrace</strong><small>SUPPLY CHAIN PLATFORM</small></span>
+      </a>
+
+      <div class="nav-caption">KHÔNG GIAN LÀM VIỆC</div>
+      <nav class="side-nav" aria-label="Điều hướng chính">
+        <button class="nav-link active" type="button" data-view="dashboard"><span class="nav-icon">▦</span><span>Tổng quan</span></button>
+        <button class="nav-link" type="button" data-view="inventory"><span class="nav-icon">▤</span><span>Danh sách thuốc</span></button>
+        <button class="nav-link" type="button" data-view="operations"><span class="nav-icon">＋</span><span>Nghiệp vụ thuốc</span></button>
+        <button class="nav-link" type="button" data-view="trace"><span class="nav-icon">⌕</span><span>Truy xuất & lịch sử</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="network-card">
+          <span class="network-card-icon">◈</span>
+          <div><strong>Blockchain network</strong><small>Hyperledger Fabric</small></div>
+          <span class="mini-dot" id="sidebarDot"></span>
+        </div>
+        <div class="sidebar-footer">PHARMATRACE <span>•</span> PRIVATE NETWORK</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="eyebrow">HỆ THỐNG QUẢN LÝ DƯỢC PHẨM</div>
+          <div class="topbar-title" id="pageTitle">Tổng quan</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-pill" id="status"><span class="connection-dot"></span><span>Đang kết nối...</span></div>
+          <button class="icon-button" id="refreshButton" type="button" title="Làm mới dữ liệu" aria-label="Làm mới dữ liệu">↻</button>
+          <div class="profile-chip"><span class="profile-avatar">PT</span><span><strong>Quản trị viên</strong><small>Org1MSP</small></span></div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- OVERVIEW -->
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboardHeading">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <div class="welcome-kicker"><span class="sparkle">✦</span> QUẢN LÝ MINH BẠCH • VẬN HÀNH AN TOÀN</div>
+              <h1 id="dashboardHeading">Kiểm soát dược phẩm<br><span>trên một nền tảng.</span></h1>
+              <p>Theo dõi thông tin, xác thực và truy xuất hành trình thuốc trên mạng Blockchain.</p>
+              <button class="button button-light" type="button" data-go="inventory">Xem danh sách thuốc <span>→</span></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-circle"><span class="art-cross">＋</span><span class="art-pill"></span></div>
+              <span class="art-node node-one">✓</span><span class="art-node node-two">⌁</span><span class="art-node node-three">◈</span>
+            </div>
+          </div>
+
+          <div class="section-heading stats-heading"><div><div class="eyebrow">TÌNH HÌNH HỆ THỐNG</div><h2>Tổng quan dữ liệu</h2></div><span class="muted" id="lastUpdated">Chưa cập nhật</span></div>
+          <div class="stats-grid" id="stats">
+            <article class="stat-card"><span class="stat-icon blue">▤</span><div class="stat-label">Tổng số thuốc</div><div class="stat-value">—</div><div class="stat-note">Đang tải dữ liệu</div></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><div class="stat-label">Thuốc hợp lệ</div><div class="stat-value">—</div><div class="stat-note">Trạng thái VALID</div></article>
+            <article class="stat-card"><span class="stat-icon orange">!</span><div class="stat-label">Đã thu hồi</div><div class="stat-value">—</div><div class="stat-note">Trạng thái RECALLED</div></article>
+            <article class="stat-card"><span class="stat-icon red">◷</span><div class="stat-label">Đã hết hạn</div><div class="stat-value">—</div><div class="stat-note">Trạng thái EXPIRED</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="surface-panel distribution-panel">
+              <div class="panel-heading"><div><div class="eyebrow">PHÂN LOẠI</div><h3>Trạng thái dược phẩm</h3></div><span class="panel-icon">◉</span></div>
+              <div id="distribution" class="distribution-list"><div class="empty-state compact">Đang tải thống kê...</div></div>
+              <div class="panel-footnote">Dữ liệu được lấy trực tiếp từ sổ cái Blockchain.</div>
+            </section>
+            <section class="surface-panel recent-panel">
+              <div class="panel-heading"><div><div class="eyebrow">DỮ LIỆU GẦN ĐÂY</div><h3>Danh sách thuốc</h3></div><button class="text-button" type="button" data-go="inventory">Xem tất cả →</button></div>
+              <div class="table-wrap"><table class="data-table recent-table"><thead><tr><th>Mã thuốc</th><th>Tên thuốc</th><th>Trạng thái</th></tr></thead><tbody id="recentBody"><tr><td colspan="3" class="table-empty">Đang tải dữ liệu...</td></tr></tbody></table></div>
+            </section>
+          </div>
+
+          <section class="quick-actions">
+            <div><div class="eyebrow">THAO TÁC NHANH</div><h3>Bạn muốn thực hiện công việc gì?</h3><p>Chọn một nghiệp vụ để bắt đầu.</p></div>
+            <div class="quick-action-list">
+              <button class="quick-action" type="button" data-operation="register"><span class="quick-icon">＋</span><span><strong>Đăng ký thuốc</strong><small>Thêm thuốc mới</small></span><b>→</b></button>
+              <button class="quick-action" type="button" data-operation="verify"><span class="quick-icon verify">✓</span><span><strong>Xác thực thuốc</strong><small>Kiểm tra tính hợp lệ</small></span><b>→</b></button>
+              <button class="quick-action" type="button" data-go="trace"><span class="quick-icon trace">⌕</span><span><strong>Truy xuất nguồn gốc</strong><small>Xem thông tin và lịch sử</small></span><b>→</b></button>
+            </div>
+          </section>
+        </section>
+
+        <!-- INVENTORY -->
+        <section class="view" id="view-inventory" aria-labelledby="inventoryHeading" hidden>
+          <div class="page-heading-row"><div><div class="eyebrow">QUẢN LÝ DỮ LIỆU</div><h1 id="inventoryHeading">Danh sách thuốc</h1><p class="page-description">Tra cứu và theo dõi các dược phẩm đã được ghi nhận trên Blockchain.</p></div><button class="button button-primary" type="button" data-operation="register"><span>＋</span> Đăng ký thuốc</button></div>
+          <section class="surface-panel inventory-panel">
+            <div class="filter-toolbar"><label class="search-box"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Tìm mã thuốc, tên thuốc, số lô..." autocomplete="off"></label><label class="select-wrap"><span class="sr-only">Lọc theo trạng thái</span><select id="statusFilter"><option value="ALL">Tất cả trạng thái</option><option value="VALID">Hợp lệ</option><option value="RECALLED">Đã thu hồi</option><option value="EXPIRED">Đã hết hạn</option><option value="INVALID">Không hợp lệ</option></select></label><button class="button button-soft" type="button" id="clearFilters">Xóa lọc</button></div>
+            <div class="table-meta"><span id="inventoryCount">0 kết quả</span><span>Danh sách đồng bộ từ sổ cái</span></div>
+            <div class="table-wrap"><table class="data-table inventory-table"><thead><tr><th>Mã thuốc</th><th>Tên dược phẩm</th><th>Số lô</th><th>Nhà sản xuất</th><th>Hạn sử dụng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="inventoryBody"><tr><td colspan="7" class="table-empty">Đang tải dữ liệu...</td></tr></tbody></table></div>
+            <div class="table-bottom"><span>Dữ liệu được truy vấn từ Hyperledger Fabric</span><button class="text-button" type="button" id="inventoryRefresh">↻ Làm mới danh sách</button></div>
+          </section>
+        </section>
+
+        <!-- OPERATIONS -->
+        <section class="view" id="view-operations" aria-labelledby="operationsHeading" hidden>
+          <div class="page-heading-row"><div><div class="eyebrow">GHI NHẬN NGHIỆP VỤ</div><h1 id="operationsHeading">Nghiệp vụ thuốc</h1><p class="page-description">Mỗi thao tác ghi dữ liệu sẽ được gửi đến chaincode Pharma trên Blockchain.</p></div><span class="blockchain-tag"><span>◈</span> Fabric transaction</span></div>
+          <div class="operation-tabs" role="tablist" aria-label="Chọn nghiệp vụ">
+            <button type="button" class="operation-tab active" role="tab" aria-selected="true" data-operation-tab="register">＋ Đăng ký</button>
+            <button type="button" class="operation-tab" role="tab" aria-selected="false" data-operation-tab="verify">✓ Xác thực</button>
+            <button type="button" class="operation-tab" role="tab" aria-selected="false" data-operation-tab="transfer">⇄ Chuyển giao</button>
+            <button type="button" class="operation-tab danger-tab" role="tab" aria-selected="false" data-operation-tab="recall">! Thu hồi</button>
+          </div>
+          <div class="operation-content">
+            <section class="operation-pane active" id="operation-register" role="tabpanel">
+              <div class="operation-intro"><span class="large-operation-icon blue">＋</span><div><h2>Đăng ký dược phẩm mới</h2><p>Nhập thông tin cơ bản để tạo hồ sơ thuốc trên hệ thống.</p></div></div>
+              <form id="registerForm" class="form-grid">
+                <label class="field"><span>Mã thuốc (Serial Number) <i>*</i></span><input name="serialNumber" placeholder="Ví dụ: MED-2026-001" required maxlength="100"><small>Mã định danh duy nhất cho từng sản phẩm.</small></label>
+                <label class="field"><span>Số lô (Batch Number) <i>*</i></span><input name="batchNumber" placeholder="Ví dụ: BATCH-2026-A01" required maxlength="100"></label>
+                <label class="field"><span>Tên thuốc <i>*</i></span><input name="productName" placeholder="Ví dụ: Paracetamol 500mg" required maxlength="150"></label>
+                <label class="field"><span>Nhà sản xuất <i>*</i></span><input name="manufacturer" placeholder="Tên công ty sản xuất" required maxlength="150"></label>
+                <label class="field"><span>Hạn sử dụng <i>*</i></span><input name="expiryDate" type="date" required></label>
+                <div class="form-hint"><span>ⓘ</span><p>Vui lòng kiểm tra kỹ thông tin trước khi gửi. Giao dịch sau khi xác nhận sẽ được ghi lên Blockchain.</p></div>
+                <div class="form-actions"><button class="button button-primary" type="submit">Đăng ký thuốc <span>→</span></button><button class="button button-ghost" type="reset">Nhập lại</button></div>
+              </form>
+              <div id="registerMsg" class="form-feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="operation-pane" id="operation-verify" role="tabpanel" hidden>
+              <div class="operation-intro"><span class="large-operation-icon green">✓</span><div><h2>Xác thực thuốc</h2><p>Đối chiếu mã thuốc và số lô với dữ liệu đã lưu trên sổ cái.</p></div></div>
+              <form id="verifyForm" class="form-grid single-column">
+                <label class="field"><span>Mã thuốc (Serial Number) <i>*</i></span><input name="serialNumber" placeholder="Nhập mã thuốc cần xác thực" required></label>
+                <label class="field"><span>Số lô (Batch Number) <i>*</i></span><input name="batchNumber" placeholder="Nhập số lô của thuốc" required></label>
+                <div class="form-actions"><button class="button button-primary" type="submit">Kiểm tra tính hợp lệ <span>→</span></button><button class="button button-ghost" type="reset">Nhập lại</button></div>
+              </form>
+              <div id="verifyMsg" class="form-feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="operation-pane" id="operation-transfer" role="tabpanel" hidden>
+              <div class="operation-intro"><span class="large-operation-icon violet">⇄</span><div><h2>Chuyển giao quyền sở hữu</h2><p>Cập nhật chủ sở hữu tiếp theo của dược phẩm trong chuỗi cung ứng.</p></div></div>
+              <form id="transferForm" class="form-grid single-column">
+                <label class="field"><span>Mã thuốc (Serial Number) <i>*</i></span><input name="serialNumber" placeholder="Nhập mã thuốc cần chuyển giao" required></label>
+                <label class="field"><span>Chủ sở hữu mới <i>*</i></span><input name="newOwner" placeholder="Ví dụ: Nhà thuốc ABC / Distributor HN" required maxlength="150"></label>
+                <div class="form-hint"><span>ⓘ</span><p>Thao tác chuyển giao sẽ cập nhật chủ sở hữu hiện tại và tạo dấu vết giao dịch mới.</p></div>
+                <div class="form-actions"><button class="button button-primary" type="submit">Xác nhận chuyển giao <span>→</span></button><button class="button button-ghost" type="reset">Nhập lại</button></div>
+              </form>
+              <div id="transferMsg" class="form-feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="operation-pane" id="operation-recall" role="tabpanel" hidden>
+              <div class="operation-intro"><span class="large-operation-icon red">!</span><div><h2>Thu hồi dược phẩm</h2><p>Đánh dấu thuốc cần thu hồi và lưu lại lý do trên Blockchain.</p></div></div>
+              <form id="recallForm" class="form-grid single-column">
+                <label class="field"><span>Mã thuốc (Serial Number) <i>*</i></span><input name="serialNumber" placeholder="Nhập mã thuốc cần thu hồi" required></label>
+                <label class="field"><span>Lý do thu hồi <i>*</i></span><textarea name="reason" rows="4" placeholder="Mô tả rõ lý do thu hồi dược phẩm..." required maxlength="1000"></textarea></label>
+                <div class="warning-hint"><span>!</span><p>Thu hồi là thao tác ảnh hưởng đến trạng thái thuốc. Hãy kiểm tra mã thuốc và lý do trước khi xác nhận.</p></div>
+                <div class="form-actions"><button class="button button-danger" type="submit">Xác nhận thu hồi</button><button class="button button-ghost" type="reset">Nhập lại</button></div>
+              </form>
+              <div id="recallMsg" class="form-feedback" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TRACE -->
+        <section class="view" id="view-trace" aria-labelledby="traceHeading" hidden>
+          <div class="page-heading-row"><div><div class="eyebrow">MINH BẠCH CHUỖI CUNG ỨNG</div><h1 id="traceHeading">Truy xuất nguồn gốc</h1><p class="page-description">Tra cứu hồ sơ và xem lịch sử thay đổi của từng mã thuốc.</p></div><span class="blockchain-tag"><span>◈</span> Ledger history</span></div>
+          <section class="trace-search surface-panel">
+            <div class="trace-search-icon">⌕</div><div class="trace-search-copy"><h2>Tìm kiếm dược phẩm</h2><p>Nhập mã định danh để lấy hồ sơ và lịch sử giao dịch.</p></div>
+            <form id="lookupForm" class="trace-form"><label class="sr-only" for="lookupSerial">Mã thuốc</label><input id="lookupSerial" name="serialNumber" placeholder="Nhập mã thuốc (Serial Number)..." required><button class="button button-primary" type="submit">Truy xuất <span>→</span></button></form>
+          </section>
+          <div id="lookupMsg" class="trace-feedback" aria-live="polite"></div>
+          <section id="traceResult" class="trace-result" hidden>
+            <div class="section-heading"><div><div class="eyebrow">HỒ SƠ DƯỢC PHẨM</div><h2>Thông tin chi tiết</h2></div><span id="traceStatus"></span></div>
+            <div id="medicineDetail" class="detail-grid surface-panel"></div>
+            <div class="section-heading history-heading"><div><div class="eyebrow">LỊCH SỬ BẤT BIẾN</div><h2>Hành trình giao dịch</h2></div><span class="history-label">◈ Được ghi nhận trên Blockchain</span></div>
+            <div class="surface-panel history-panel"><div id="history"></div></div>
+          </section>
+        </section>
+      </div>
+
+      <footer class="app-footer"><span>© <span id="year"></span> PharmaTrace</span><span>Powered by <strong>Hyperledger Fabric</strong></span><span class="footer-secure">◈ Dữ liệu được xác thực trên Blockchain</span></footer>
+    </main>
+  </div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/app.js?v=2" defer></script>
+</body>
+</html>

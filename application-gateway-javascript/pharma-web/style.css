@@ -1,0 +1,108 @@
+.medicine-card,
+.result-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.medicine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.medicine-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.medicine-grid div {
+    padding: 12px;
+    background: #f7f8fa;
+    border-radius: 10px;
+}
+
+.medicine-grid span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.status.valid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.recalled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.valid-card {
+    border-left: 6px solid #22c55e;
+}
+
+.invalid-card {
+    border-left: 6px solid #ef4444;
+}
+
+.result-icon {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.timeline {
+    margin-top: 20px;
+    border-left: 3px solid #d1d5db;
+    padding-left: 24px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2563eb;
+}
+
+.timeline-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.empty-state {
+    padding: 20px;
+    color: #666;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .medicine-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-top {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
