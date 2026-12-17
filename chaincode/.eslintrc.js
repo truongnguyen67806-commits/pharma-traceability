@@ -9,7 +9,7 @@ module.exports = {
         es6: true
     },
     parserOptions: {
-        ecmaVersion: 8,
+        ecmaVersion: 2020,
         sourceType: 'script'
     },
     extends: "eslint:recommended",
